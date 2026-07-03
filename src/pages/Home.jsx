@@ -246,6 +246,30 @@ const newArrivals = [
     price: 170,
     originalPrice: 200,
   },
+  {
+    image: 'https://i.ibb.co.com/23VcvmsX/dslr-img1.webp',
+    hoverImage: 'https://i.ibb.co.com/NnTppPg2/dslr-img2.webp',
+    discount: '-25%',
+    name: 'Aenean Commodo',
+    price: 150,
+    originalPrice: 200,
+  },
+  {
+    image: 'https://i.ibb.co.com/zVmPmS06/laptop-img1.webp',
+    hoverImage: 'https://i.ibb.co.com/SX71Q6F3/laptop-img2.webp',
+    discount: '-30%',
+    name: 'Curabitur Blandit',
+    price: 140,
+    originalPrice: 200,
+  },
+  {
+    image: 'https://i.ibb.co.com/Q3XkHVdk/Iphone-img1.webp',
+    hoverImage: 'https://i.ibb.co.com/7tqGHtrw/Iphone-img2.webp',
+    discount: '-5%',
+    name: 'Sociis Natoque',
+    price: 190,
+    originalPrice: 200,
+  },
 ];
 
 const NewArrivals = () => (
