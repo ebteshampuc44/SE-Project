@@ -238,6 +238,14 @@ const newArrivals = [
     price: 180,
     originalPrice: 200,
   },
+  {
+    image: 'https://i.ibb.co.com/7xq84BwJ/monitor-img1.webp',
+    hoverImage: 'https://i.ibb.co.com/931K886V/monitor-img2.webp',
+    discount: '-15%',
+    name: 'Vestibulum Ante',
+    price: 170,
+    originalPrice: 200,
+  },
 ];
 
 const NewArrivals = () => (
