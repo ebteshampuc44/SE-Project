@@ -150,9 +150,6 @@ const Home = () => {
 
     {/* Featured Products */}
     <FeaturedProducts />
-
-    {/* Our Payment Service */}
-    <PaymentService />
     </>
   );
 };
@@ -735,58 +732,5 @@ const FeaturedProducts = () => {
     </section>
   );
 };
-
-// Our Payment Service section
-const paymentMethods = [
-  {
-    icon: 'https://i.ibb.co.com/27kjdcKv/bkash.png',
-    label: 'বিকাশ',
-  },
-  {
-    icon: 'https://i.ibb.co.com/84xHvm3X/nogod.png',
-    label: 'নগদ',
-  },
-  {
-    icon: 'https://i.ibb.co.com/YTfNjKX2/rocket.png',
-    label: 'রকেট',
-  },
-  {
-    icon: 'https://i.ibb.co.com/Pz9h7v7p/cash-on-delivery.png',
-    label: 'ক্যাশ অন ডেলিভারি',
-  },
-];
-
-const PaymentService = () => (
-  <section className="w-full bg-white font-sans py-10 sm:py-16 border-t border-neutral-100">
-    <div className="max-w-6xl mx-auto px-4 sm:px-6">
-      {/* Heading */}
-      <div className="mb-6 sm:mb-10">
-        <h2 className="text-xl sm:text-2xl md:text-3xl font-bold uppercase tracking-wide text-neutral-900">
-          <span className="text-yellow-400">O</span>ur Payment Service
-        </h2>
-        <div className="w-10 sm:w-14 h-0.5 bg-yellow-400 mt-2 sm:mt-3" />
-      </div>
-
-      {/* Payment icons */}
-      <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8">
-        {paymentMethods.map((method) => (
-          <div
-            key={method.label}
-            className="flex flex-col items-center justify-center gap-2 sm:gap-3 w-28 sm:w-36 px-4 py-4 sm:py-6 rounded-xl border border-neutral-200 hover:border-yellow-400 hover:shadow-md transition-all"
-          >
-            <img
-              src={method.icon}
-              alt={method.label}
-              className="h-8 sm:h-10 w-auto object-contain"
-            />
-            <span className="text-neutral-700 font-semibold text-[10px] sm:text-xs text-center">
-              {method.label}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-);
 
 export default Home;
