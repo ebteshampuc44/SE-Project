@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { getProductById } from '../data/products';
 import ImageZoom from '../components/ImageZoom';
+import Toast from '../components/Toast';
 
 const ProductDetails = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
   const product = getProductById(id);
 
   const [quantity, setQuantity] = useState(1);
@@ -16,6 +18,7 @@ const ProductDetails = () => {
   ]);
   const [newReview, setNewReview] = useState({ name: '', rating: 0, comment: '' });
   const [hoverRating, setHoverRating] = useState(0);
+  const [toast, setToast] = useState(null);
 
   if (!product) {
     return (
@@ -47,7 +50,61 @@ const ProductDetails = () => {
 
   const avgRating = reviews.length ? (reviews.reduce((a, b) => a + b.rating, 0) / reviews.length).toFixed(1) : 0;
 
-  // Star Rating Component for Review Form - Enhanced with bright yellow/gold
+  // Add to Cart function
+  const handleAddToCart = () => {
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    const existingItem = cart.find(item => item.id === product.id);
+    
+    if (existingItem) {
+      existingItem.quantity += quantity;
+    } else {
+      cart.push({
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        image: product.image,
+        quantity: quantity,
+        color: colors[selectedColor]
+      });
+    }
+    
+    localStorage.setItem('cart', JSON.stringify(cart));
+    window.dispatchEvent(new Event('cartUpdated'));
+    
+    setToast({
+      message: 'Your item has been added successfully.',
+      type: 'success'
+    });
+  };
+
+  // Add to Wishlist function
+  const handleAddToWishlist = () => {
+    const wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+    const exists = wishlist.some(item => item.id === product.id);
+    
+    if (!exists) {
+      wishlist.push({
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        image: product.image
+      });
+      localStorage.setItem('wishlist', JSON.stringify(wishlist));
+      window.dispatchEvent(new Event('wishlistUpdated'));
+      
+      setToast({
+        message: 'Your favorite item has been added successfully.',
+        type: 'success'
+      });
+    } else {
+      setToast({
+        message: 'This item is already in your wishlist.',
+        type: 'info'
+      });
+    }
+  };
+
+  // Star Rating Component for Review Form
   const StarRating = ({ rating, hoverRating, onRatingChange, onHoverChange }) => {
     return (
       <div className="flex items-center gap-1">
@@ -98,6 +155,15 @@ const ProductDetails = () => {
 
   return (
     <div className="bg-white font-sans">
+      {/* Toast Notification */}
+      {toast && (
+        <Toast 
+          message={toast.message} 
+          type={toast.type} 
+          onClose={() => setToast(null)} 
+        />
+      )}
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-xs sm:text-sm text-neutral-500 mb-6 flex-wrap">
@@ -200,12 +266,14 @@ const ProductDetails = () => {
                 </button>
               </div>
               <button
+                onClick={handleAddToCart}
                 type="button"
                 className="flex-1 h-11 bg-neutral-900 hover:bg-yellow-400 hover:text-neutral-900 text-white font-bold uppercase text-sm rounded-lg transition-colors"
               >
                 Add to Cart
               </button>
               <button
+                onClick={handleAddToWishlist}
                 type="button"
                 aria-label="Add to wishlist"
                 className="w-11 h-11 shrink-0 rounded-lg border border-neutral-300 flex items-center justify-center text-neutral-500 hover:text-yellow-500 hover:border-yellow-400 transition-colors"

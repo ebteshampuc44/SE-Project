@@ -1,7 +1,33 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [cartCount, setCartCount] = useState(0);
+  const [wishlistCount, setWishlistCount] = useState(0);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const updateCounts = () => {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+      setCartCount(cart.length);
+      setWishlistCount(wishlist.length);
+    };
+
+    updateCounts();
+    window.addEventListener('storage', updateCounts);
+    
+    // Custom event for cart/wishlist updates
+    window.addEventListener('cartUpdated', updateCounts);
+    window.addEventListener('wishlistUpdated', updateCounts);
+
+    return () => {
+      window.removeEventListener('storage', updateCounts);
+      window.removeEventListener('cartUpdated', updateCounts);
+      window.removeEventListener('wishlistUpdated', updateCounts);
+    };
+  }, []);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -19,12 +45,12 @@ const Navbar = () => {
           {/* Top Row - Logo, Icons, Hamburger */}
           <div className="flex items-center justify-between gap-2">
             {/* Logo */}
-            <a href="/" className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <Link to="/" className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <span className="w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-yellow-400 flex items-center justify-center text-neutral-900 font-extrabold text-sm sm:text-xl">
                 G
               </span>
               <span className="text-white font-extrabold text-base sm:text-2xl tracking-wide">LEGEND</span>
-            </a>
+            </Link>
 
             {/* Search Bar - Tablet and Desktop */}
             <div className="hidden sm:flex flex-1 max-w-xl mx-3">
@@ -71,23 +97,39 @@ const Navbar = () => {
                 </svg>
               </button>
 
-              <button type="button" aria-label="Wishlist" className="relative text-white hover:text-yellow-400 transition-colors">
+              {/* Wishlist Button */}
+              <button 
+                onClick={() => navigate('/wishlist')}
+                type="button" 
+                aria-label="Wishlist" 
+                className="relative text-white hover:text-yellow-400 transition-colors"
+              >
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 21l-7.682-7.682a4.5 4.5 0 010-6.364z" />
                 </svg>
-                <span className="absolute -top-2 -right-2 bg-red-600 text-white text-[10px] leading-none w-4 h-4 rounded-full flex items-center justify-center">
-                  0
-                </span>
+                {wishlistCount > 0 && (
+                  <span className="absolute -top-2 -right-2 bg-red-600 text-white text-[10px] leading-none w-4 h-4 rounded-full flex items-center justify-center">
+                    {wishlistCount}
+                  </span>
+                )}
               </button>
 
-              <button type="button" aria-label="Cart" className="relative text-white hover:text-yellow-400 transition-colors">
+              {/* Cart Button */}
+              <button 
+                onClick={() => navigate('/cart')}
+                type="button" 
+                aria-label="Cart" 
+                className="relative text-white hover:text-yellow-400 transition-colors"
+              >
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 1.875-4.788 2.231-7.43.075-.552-.371-1.02-.927-1.02H5.106M7.5 14.25L5.106 5.106" />
                   <path d="M16.5 18.75a.75.75 0 11-1.5 0 .75.75 0 011.5 0zM6.75 18.75a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
                 </svg>
-                <span className="absolute -top-2 -right-2 bg-red-600 text-white text-[10px] leading-none w-4 h-4 rounded-full flex items-center justify-center">
-                  0
-                </span>
+                {cartCount > 0 && (
+                  <span className="absolute -top-2 -right-2 bg-red-600 text-white text-[10px] leading-none w-4 h-4 rounded-full flex items-center justify-center">
+                    {cartCount}
+                  </span>
+                )}
               </button>
             </div>
 
@@ -116,6 +158,7 @@ const Navbar = () => {
               </button>
 
               <button
+                onClick={() => navigate('/wishlist')}
                 type="button"
                 aria-label="Wishlist"
                 className="relative text-white hover:text-yellow-400 transition-colors p-1"
@@ -123,12 +166,15 @@ const Navbar = () => {
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 21l-7.682-7.682a4.5 4.5 0 010-6.364z" />
                 </svg>
-                <span className="absolute -top-1 -right-0 bg-red-600 text-white text-[9px] leading-none w-3.5 h-3.5 rounded-full flex items-center justify-center">
-                  0
-                </span>
+                {wishlistCount > 0 && (
+                  <span className="absolute -top-1 -right-0 bg-red-600 text-white text-[9px] leading-none w-3.5 h-3.5 rounded-full flex items-center justify-center">
+                    {wishlistCount}
+                  </span>
+                )}
               </button>
 
               <button
+                onClick={() => navigate('/cart')}
                 type="button"
                 aria-label="Cart"
                 className="relative text-white hover:text-yellow-400 transition-colors p-1"
@@ -137,9 +183,11 @@ const Navbar = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 1.875-4.788 2.231-7.43.075-.552-.371-1.02-.927-1.02H5.106M7.5 14.25L5.106 5.106" />
                   <path d="M16.5 18.75a.75.75 0 11-1.5 0 .75.75 0 011.5 0zM6.75 18.75a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
                 </svg>
-                <span className="absolute -top-1 -right-0 bg-red-600 text-white text-[9px] leading-none w-3.5 h-3.5 rounded-full flex items-center justify-center">
-                  0
-                </span>
+                {cartCount > 0 && (
+                  <span className="absolute -top-1 -right-0 bg-red-600 text-white text-[9px] leading-none w-3.5 h-3.5 rounded-full flex items-center justify-center">
+                    {cartCount}
+                  </span>
+                )}
               </button>
 
               {/* Hamburger Menu Button */}
@@ -246,9 +294,9 @@ const Navbar = () => {
 
           <ul className="space-y-3">
             <li>
-              <a href="#" className="block text-white font-bold text-base hover:text-yellow-400 transition-colors py-2 border-b border-neutral-800" onClick={closeMenu}>
+              <Link to="/" className="block text-white font-bold text-base hover:text-yellow-400 transition-colors py-2 border-b border-neutral-800" onClick={closeMenu}>
                 HOME
-              </a>
+              </Link>
             </li>
             <li>
               <a href="#" className="block text-white font-bold text-base hover:text-yellow-400 transition-colors py-2 border-b border-neutral-800" onClick={closeMenu}>
